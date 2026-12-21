@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOTW Industry Challenge | EPSF Azhar Assiut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #021d21;
+      --bg-card: rgba(4, 46, 53, 0.72);
+      --border-glow: rgba(0, 242, 254, 0.28);
+      --cyan: #00f2fe;
+      --blue: #4facfe;
+      --text: #eaf9fb;
+      --muted: #9ec8ce;
+      --success: #00e6a8;
+      --danger: #ff6b81;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 242, 254, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(79, 172, 254, 0.14), transparent 38%),
+        linear-gradient(155deg, #011316 0%, var(--bg-deep) 52%, #03262c 100%);
+      color: var(--text);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 20px 16px 40px;
+    }
+    .top-bar { width: 100%; max-width: 740px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .badge {
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(0, 242, 254, 0.1); border: 1px solid var(--border-glow); color: var(--cyan);
+    }
+    .container {
+      width: 100%; max-width: 740px;
+      background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 22px;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45), 0 0 28px rgba(0, 242, 254, 0.08);
+      padding: 28px 24px;
+    }
+    .hero { text-align: center; margin-bottom: 22px; }
+    .hero h1 {
+      font-size: clamp(1.55rem, 4vw, 2.1rem); font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px;
+    }
+    .hero p { color: var(--muted); font-size: 0.95rem; }
+    .hidden { display: none !important; }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+    .progress-wrap { width: 100%; height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--blue)); transition: width 0.3s ease; }
+    .question-text { font-size: 1.14rem; font-weight: 600; line-height: 1.5; margin-bottom: 18px; }
+    .options { display: flex; flex-direction: column; gap: 11px; }
+    .option-btn {
+      width: 100%; text-align: left; padding: 13px 16px; border-radius: 12px;
+      border: 1px solid rgba(0, 242, 254, 0.22); background: rgba(2, 29, 33, 0.65);
+      color: var(--text); font-size: 0.95rem; cursor: pointer; transition: all 0.2s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--cyan); background: rgba(0, 242, 254, 0.1); }
+    .option-btn.correct { border-color: var(--success); background: rgba(0, 230, 168, 0.16); color: #fff; }
+    .option-btn.wrong { border-color: var(--danger); background: rgba(255, 107, 129, 0.16); color: #fff; }
+    .option-btn:disabled { cursor: default; }
+    .feedback {
+      margin-top: 16px; padding: 13px 15px; border-radius: 12px;
+      background: rgba(0, 242, 254, 0.08); border-left: 4px solid var(--cyan);
+      font-size: 0.9rem; color: #d9f6fa; line-height: 1.5;
+    }
+    .btn-row { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      border: none; border-radius: 12px; padding: 12px 22px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: transform 0.15s ease; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(90deg, var(--cyan), var(--blue)); color: #021d21; }
+    .btn-outline { background: transparent; border: 1px solid var(--border-glow); color: var(--cyan); }
+    .result-card { text-align: center; padding: 10px 6px; }
+    .score-circle {
+      width: 124px; height: 124px; border-radius: 50%; margin: 0 auto 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(2, 29, 33, 0.85); border: 3px solid var(--cyan);
+      box-shadow: 0 0 28px rgba(0, 242, 254, 0.25);
+    }
+    .score-circle strong { font-size: 2rem; color: var(--cyan); line-height: 1.1; }
+    .score-circle span { font-size: 0.82rem; color: var(--muted); }
+    .tier-badge {
+      display: inline-block; margin-bottom: 12px; padding: 6px 16px; border-radius: 999px;
+      font-weight: 700; font-size: 0.95rem;
+      background: rgba(0, 242, 254, 0.14); border: 1px solid var(--border-glow); color: var(--cyan);
+    }
+    .result-msg { color: #e4f7fa; font-size: 0.98rem; line-height: 1.65; max-width: 580px; margin: 0 auto 8px; }
+    footer { margin-top: 22px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <span class="badge">EPSF • STEP ON THE WAY</span>
+    <span class="badge">EPSF • AZHAR ASSIUT</span>
+  </div>
+
+  <main class="container">
+    <section id="start-screen" class="hero">
+      <h1>🏭 SOTW Industry Challenge</h1>
+      <p>Answer 5 quick questions about pharmaceutical manufacturing and discover your readiness level before the SOTW LMS & Offline Event!</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="start-btn" type="button">Start Industry Challenge →</button>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="hidden">
+      <div class="quiz-header">
+        <span class="badge">🏭 Industry Track</span>
+        <span style="font-size: 0.88rem; color: var(--muted);" id="question-counter"></span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+      <h2 class="question-text" id="question-text"></h2>
+      <div class="options" id="options-container"></div>
+      <div class="feedback hidden" id="feedback-box"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary hidden" id="next-btn" type="button">Next Question →</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="hidden">
+      <div class="result-card">
+        <div class="badge" style="margin-bottom: 14px;">🏭 Industry Track</div>
+        <div class="score-circle"><strong id="final-score">0</strong><span>out of 5</span></div>
+        <div class="tier-badge" id="tier-title"></div>
+        <p class="result-msg" id="tier-message"></p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#lms" target="_blank" rel="noopener">Join SOTW LMS</a>
+          <button class="btn btn-outline" id="retake-btn" type="button">Retake Quiz</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>SOTW • Your journey starts here</footer>
+
+  <script>
+    const questions = [
+      {
+        q: "Which department ensures every medicine meets quality standards before reaching the market?",
+        options: ["Purchasing", "Quality Assurance (QA)", "Marketing"],
+        answer: 1,
+        explanation: "QA is the safety net that ensures Good Manufacturing Practice (GMP) standards are followed throughout production."
+      },
+      {
+        q: "What does GMP stand for in pharmaceutical manufacturing?",
+        options: ["Good Manufacturing Practice", "General Medicine Policy", "Global Market Price"],
+        answer: 0,
+        explanation: "GMP guidelines guarantee that medicines are consistently produced and controlled to quality standards."
+      },
+      {
+        q: "What is the main difference between QA and QC?",
+        options: [
+          "QA focuses on preventing errors in the process; QC tests the final product in the lab",
+          "There is no difference between them",
+          "QC sells medicines to pharmacies"
+        ],
+        answer: 0,
+        explanation: "Quality Assurance (QA) is process-oriented, while Quality Control (QC) is product-testing oriented."
+      },
+      {
+        q: "Which department develops a drug's formula for the very first time before mass production?",
+        options: ["Research & Development (R&D)", "Warehouse", "Public Relations (PR)"],
+        answer: 0,
+        explanation: "R&D designs the formulation and performs stability studies before handing it off to production."
+      },
+      {
+        q: "What is usually the first step in manufacturing tablets?",
+        options: ["Packaging", "Dispensing & mixing raw materials", "Printing the outer box"],
+        answer: 1,
+        explanation: "Accurate weighing and mixing ensure every tablet contains the exact intended dose."
+      }
+    ];
+
+    const results = [
+      {
+        min: 0, max: 2,
+        title: "Rising Explorer 🚀",
+        message: "Every expert starts somewhere! Your Industry journey begins with building the basics. Explore the SOTW LMS to strengthen your knowledge, then join us at the offline event to discover how the pharmaceutical industry works in real life!"
+      },
+      {
+        min: 3, max: 4,
+        title: "Track Achiever 💪",
+        message: "Great job! You already have a solid foundation. Now it's time to move beyond theory! Join our practical workshops, solve real industry challenges, and discover career opportunities in Production, QC, QA, and R&D."
+      },
+      {
+        min: 5, max: 5,
+        title: "SOTW Champion 🔥",
+        message: "You've got the knowledge, now prove your skills! Join us at SOTW for hands-on workshops, industry challenges, exciting competitions, prizes, and a Job Fair where you can explore internship and training opportunities. Your next career step starts here!"
+      }
+    ];
+
+    let index = 0, score = 0;
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const counter = document.getElementById("question-counter");
+    const bar = document.getElementById("progress-bar");
+    const qText = document.getElementById("question-text");
+    const optsBox = document.getElementById("options-container");
+    const feedback = document.getElementById("feedback-box");
+    const nextBtn = document.getElementById("next-btn");
+
+    function startQuiz() {
+      index = 0; score = 0;
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = questions[index];
+      counter.textContent = `Question ${index + 1} of ${questions.length}`;
+      bar.style.width = `${(index / questions.length) * 100}%`;
+      qText.textContent = item.q;
+      feedback.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = index === questions.length - 1 ? "See My Result →" : "Next Question →";
+      optsBox.innerHTML = "";
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          optsBox.querySelectorAll(".option-btn").forEach((b, bi) => {
+            b.disabled = true;
+            if (bi === item.answer) b.classList.add("correct");
+          });
+          if (i === item.answer) {
+            score++;
+            feedback.textContent = `Correct! ${item.explanation}`;
+          } else {
+            btn.classList.add("wrong");
+            feedback.textContent = `Not quite! ${item.explanation}`;
+          }
+          feedback.classList.remove("hidden");
+          nextBtn.classList.remove("hidden");
+          bar.style.width = `${((index + 1) / questions.length) * 100}%`;
+        });
+        optsBox.appendChild(btn);
+      });
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (index < questions.length - 1) { index++; renderQuestion(); }
+      else {
+        quizScreen.classList.add("hidden");
+        resultScreen.classList.remove("hidden");
+        const tier = results.find(r => score >= r.min && score <= r.max) || results[0];
+        document.getElementById("final-score").textContent = score;
+        document.getElementById("tier-title").textContent = tier.title;
+        document.getElementById("tier-message").textContent = tier.message;
+      }
+    });
+
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    document.getElementById("retake-btn").addEventListener("click", startQuiz);
+  </script>
+</body>
+</html>
