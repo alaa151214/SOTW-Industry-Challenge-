@@ -3,268 +3,795 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOTW Industry Challenge | EPSF Azhar Assiut</title>
+  <title>EPSF - SOTW | Industry (Industrial Pharmacy) Quiz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg-deep: #021d21;
-      --bg-card: rgba(4, 46, 53, 0.72);
-      --border-glow: rgba(0, 242, 254, 0.28);
-      --cyan: #00f2fe;
-      --blue: #4facfe;
-      --text: #eaf9fb;
-      --muted: #9ec8ce;
-      --success: #00e6a8;
-      --danger: #ff6b81;
+      --primary: #00797b;
+      --primary-dark: #005b5d;
+      --primary-light: #e6f4f4;
+      --accent: #00a8a8;
+      --bg: #f4f9f9;
+      --card-bg: #ffffff;
+      --text-main: #122627;
+      --text-muted: #526d6e;
+      --border: #d7e6e6;
+      --success: #0d8a5e;
+      --success-bg: #e7f7f1;
+      --error: #d64545;
+      --error-bg: #fdecec;
+      --shadow: 0 12px 32px rgba(0, 91, 93, 0.08);
+      --radius: 18px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f0f7f7 0%, #ffffff 50%, #e6f3f3 100%);
+      color: var(--text-main);
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(0, 242, 254, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 85%, rgba(79, 172, 254, 0.14), transparent 38%),
-        linear-gradient(155deg, #011316 0%, var(--bg-deep) 52%, #03262c 100%);
-      color: var(--text);
-      display: flex; flex-direction: column; align-items: center;
-      padding: 20px 16px 40px;
+      padding: 24px 16px 48px;
+      line-height: 1.6;
     }
-    .top-bar { width: 100%; max-width: 740px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-    .badge {
-      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;
-      padding: 6px 12px; border-radius: 999px;
-      background: rgba(0, 242, 254, 0.1); border: 1px solid var(--border-glow); color: var(--cyan);
-    }
+
     .container {
-      width: 100%; max-width: 740px;
-      background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 22px;
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45), 0 0 28px rgba(0, 242, 254, 0.08);
-      padding: 28px 24px;
+      max-width: 720px;
+      margin: 0 auto;
     }
-    .hero { text-align: center; margin-bottom: 22px; }
-    .hero h1 {
-      font-size: clamp(1.55rem, 4vw, 2.1rem); font-weight: 800;
-      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--blue));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px;
+
+    /* Header / Brand Card */
+    .header-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 28px 24px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--primary);
+      margin-bottom: 24px;
+      animation: fadeDown 0.6s ease;
     }
-    .hero p { color: var(--muted); font-size: 0.95rem; }
-    .hidden { display: none !important; }
-    .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
-    .progress-wrap { width: 100%; height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
-    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--blue)); transition: width 0.3s ease; }
-    .question-text { font-size: 1.14rem; font-weight: 600; line-height: 1.5; margin-bottom: 18px; }
-    .options { display: flex; flex-direction: column; gap: 11px; }
-    .option-btn {
-      width: 100%; text-align: left; padding: 13px 16px; border-radius: 12px;
-      border: 1px solid rgba(0, 242, 254, 0.22); background: rgba(2, 29, 33, 0.65);
-      color: var(--text); font-size: 0.95rem; cursor: pointer; transition: all 0.2s ease;
+
+    .logo-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 16px;
     }
-    .option-btn:hover:not(:disabled) { border-color: var(--cyan); background: rgba(0, 242, 254, 0.1); }
-    .option-btn.correct { border-color: var(--success); background: rgba(0, 230, 168, 0.16); color: #fff; }
-    .option-btn.wrong { border-color: var(--danger); background: rgba(255, 107, 129, 0.16); color: #fff; }
-    .option-btn:disabled { cursor: default; }
-    .feedback {
-      margin-top: 16px; padding: 13px 15px; border-radius: 12px;
-      background: rgba(0, 242, 254, 0.08); border-left: 4px solid var(--cyan);
-      font-size: 0.9rem; color: #d9f6fa; line-height: 1.5;
+
+    .logo-img {
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
     }
-    .btn-row { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
+
+    .track-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .header-card h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .intro-text {
+      margin-top: 12px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Progress Bar */
+    .progress-wrapper {
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e1eeee;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Quiz Cards */
+    .question-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(0, 91, 93, 0.06);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .question-card:hover {
+      border-color: #b4d8d8;
+    }
+
+    .question-card.unanswered {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.12);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .q-number {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .question-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding-top: 3px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #fbfdfd;
+      user-select: none;
+    }
+
+    .option-label:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .option-label input[type="radio"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-label.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 20px;
+    }
+
+    /* Validation Error */
+    .error-banner {
+      display: none;
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid #f5c2c2;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .error-banner.show {
+      display: block;
+      animation: shake 0.35s ease;
+    }
+
+    /* Buttons */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
     .btn {
-      border: none; border-radius: 12px; padding: 12px 22px; font-size: 0.95rem; font-weight: 600;
-      cursor: pointer; transition: transform 0.15s ease; text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: linear-gradient(90deg, var(--cyan), var(--blue)); color: #021d21; }
-    .btn-outline { background: transparent; border: 1px solid var(--border-glow); color: var(--cyan); }
-    .result-card { text-align: center; padding: 10px 6px; }
-    .score-circle {
-      width: 124px; height: 124px; border-radius: 50%; margin: 0 auto 16px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(2, 29, 33, 0.85); border: 3px solid var(--cyan);
-      box-shadow: 0 0 28px rgba(0, 242, 254, 0.25);
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 121, 123, 0.25);
     }
-    .score-circle strong { font-size: 2rem; color: var(--cyan); line-height: 1.1; }
-    .score-circle span { font-size: 0.82rem; color: var(--muted); }
-    .tier-badge {
-      display: inline-block; margin-bottom: 12px; padding: 6px 16px; border-radius: 999px;
-      font-weight: 700; font-size: 0.95rem;
-      background: rgba(0, 242, 254, 0.14); border: 1px solid var(--border-glow); color: var(--cyan);
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 121, 123, 0.32);
     }
-    .result-msg { color: #e4f7fa; font-size: 0.98rem; line-height: 1.65; max-width: 580px; margin: 0 auto 8px; }
-    footer { margin-top: 22px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    /* Result Section */
+    .result-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .result-section.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .result-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--primary);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .result-card.level-explorer {
+      border-top-color: #2b8a8e;
+    }
+
+    .result-card.level-achiever {
+      border-top-color: #00797b;
+    }
+
+    .result-card.level-champion {
+      border-top-color: #005b5d;
+    }
+
+    .score-ring {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-light);
+      border: 6px solid var(--primary);
+      color: var(--primary-dark);
+      animation: popIn 0.5s ease;
+    }
+
+    .score-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+    }
+
+    .level-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .result-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .result-message-box {
+      background: #f6fbfb;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+      color: #21393a;
+      font-size: 0.96rem;
+      line-height: 1.75;
+      margin: 0 auto 20px;
+      max-width: 600px;
+    }
+
+    .result-message-box p + p {
+      margin-top: 10px;
+    }
+
+    .result-cta-tag {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+
+    /* Registration Box */
+    .register-box {
+      background: linear-gradient(135deg, #00797b 0%, #005b5d 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .register-box p {
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+      opacity: 0.95;
+    }
+
+    .btn-register {
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 15px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-register:hover {
+      background: #e6f4f4;
+      transform: translateY(-2px);
+    }
+
+    /* Answer Review */
+    .review-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .review-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .review-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: #fbfdfd;
+    }
+
+    .review-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .review-item.correct {
+      background: var(--success-bg);
+      border-color: #b5e6d3;
+    }
+
+    .review-item.incorrect {
+      background: var(--error-bg);
+      border-color: #f4c2c2;
+    }
+
+    .review-q {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .review-explanation {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 28px;
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @media (max-width: 520px) {
+      .header-card h1 {
+        font-size: 1.48rem;
+      }
+      .question-card {
+        padding: 18px 16px;
+      }
+      .btn {
+        width: 100%;
+      }
+      .result-card {
+        padding: 24px 16px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <span class="badge">EPSF • STEP ON THE WAY</span>
-    <span class="badge">EPSF • AZHAR ASSIUT</span>
-  </div>
-
-  <main class="container">
-    <section id="start-screen" class="hero">
-      <h1>🏭 SOTW Industry Challenge</h1>
-      <p>Answer 5 quick questions about pharmaceutical manufacturing and discover your readiness level before the SOTW LMS & Offline Event!</p>
-      <div class="btn-row">
-        <button class="btn btn-primary" id="start-btn" type="button">Start Industry Challenge →</button>
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header-card">
+      <div class="logo-wrapper">
+        <!-- Place 299615.jpg in the same folder as this HTML file -->
+        <img
+          src="299615.jpg"
+          alt="EPSF Step On The Way Logo"
+          class="logo-img"
+        />
       </div>
-    </section>
+      <div class="track-badge">🏭 EPSF – Step On The Way (SOTW)</div>
+      <h1>Industry (Industrial Pharmacy)</h1>
+      <div class="subtitle">Quality. Safety. Production.</div>
+      <p class="intro-text">
+        Test your pharmaceutical industry knowledge in 5 quick questions and discover your personalized SOTW journey!
+      </p>
 
-    <section id="quiz-screen" class="hidden">
-      <div class="quiz-header">
-        <span class="badge">🏭 Industry Track</span>
-        <span style="font-size: 0.88rem; color: var(--muted);" id="question-counter"></span>
-      </div>
-      <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
-      <h2 class="question-text" id="question-text"></h2>
-      <div class="options" id="options-container"></div>
-      <div class="feedback hidden" id="feedback-box"></div>
-      <div class="btn-row">
-        <button class="btn btn-primary hidden" id="next-btn" type="button">Next Question →</button>
-      </div>
-    </section>
-
-    <section id="result-screen" class="hidden">
-      <div class="result-card">
-        <div class="badge" style="margin-bottom: 14px;">🏭 Industry Track</div>
-        <div class="score-circle"><strong id="final-score">0</strong><span>out of 5</span></div>
-        <div class="tier-badge" id="tier-title"></div>
-        <p class="result-msg" id="tier-message"></p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#lms" target="_blank" rel="noopener">Join SOTW LMS</a>
-          <button class="btn btn-outline" id="retake-btn" type="button">Retake Quiz</button>
+      <div class="progress-wrapper" id="progressWrapper">
+        <div class="progress-label">
+          <span>Quiz Progress</span>
+          <span id="progressText">0 / 5 answered</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
         </div>
       </div>
-    </section>
-  </main>
+    </header>
 
-  <footer>SOTW • Your journey starts here</footer>
+    <!-- Quiz Section -->
+    <main id="quizSection">
+      <div class="error-banner" id="errorBanner">
+        Please answer all 5 questions before submitting the quiz.
+      </div>
+
+      <form id="quizForm" novalidate></form>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="submitBtn">
+          Submit Quiz
+        </button>
+      </div>
+    </main>
+
+    <!-- Result Section (Hidden until quiz submission) -->
+    <section class="result-section" id="resultSection" aria-live="polite">
+      <div class="result-card" id="resultCard">
+        <div class="score-ring">
+          <div class="score-value" id="scoreValue">0/5</div>
+          <div class="score-label">Your Score</div>
+        </div>
+
+        <div class="level-badge" id="levelBadge">Achievement Level</div>
+        <h2 class="result-title" id="resultTitle"></h2>
+
+        <div class="result-message-box" id="resultMessage"></div>
+
+        <div class="result-cta-tag" id="resultCta"></div>
+
+        <!-- Registration Section (Only visible after result appears) -->
+        <div class="register-box">
+          <p>
+            Ready to take your next step? Secure your spot and be part of the experience!
+          </p>
+          <a
+            href="https://forms.gle/rUKEGt4WeviLL2xV6"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-register"
+          >
+            Register Now – Join SOTW!
+          </a>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-secondary" id="tryAgainBtn">
+            Try Again
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Review -->
+      <div class="review-card">
+        <h3>📋 Answer Review & Explanations</h3>
+        <div id="reviewContainer"></div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      © EPSF – Step On The Way (SOTW) • Industry Track
+    </div>
+  </div>
 
   <script>
-    const questions = [
+    const quizData = [
       {
-        q: "Which department ensures every medicine meets quality standards before reaching the market?",
-        options: ["Purchasing", "Quality Assurance (QA)", "Marketing"],
-        answer: 1,
-        explanation: "QA is the safety net that ensures Good Manufacturing Practice (GMP) standards are followed throughout production."
+        id: "q1",
+        question:
+          "Which department checks that every medicine meets quality standards before it is sold?",
+        options: {
+          A: "Marketing",
+          B: "Quality Assurance (QA)",
+          C: "Sales",
+        },
+        correct: "B",
+        explanation:
+          "QA ensures every batch follows Good Manufacturing Practice (GMP) and is safe.",
       },
       {
-        q: "What does GMP stand for in pharmaceutical manufacturing?",
-        options: ["Good Manufacturing Practice", "General Medicine Policy", "Global Market Price"],
-        answer: 0,
-        explanation: "GMP guidelines guarantee that medicines are consistently produced and controlled to quality standards."
+        id: "q2",
+        question: "What does GMP stand for in a pharmaceutical factory?",
+        options: {
+          A: "General Medical Plan",
+          B: "Good Manufacturing Practice",
+          C: "Global Market Price",
+        },
+        correct: "B",
+        explanation:
+          "GMP is the international standard for making medicines safely and consistently.",
       },
       {
-        q: "What is the main difference between QA and QC?",
-        options: [
-          "QA focuses on preventing errors in the process; QC tests the final product in the lab",
-          "There is no difference between them",
-          "QC sells medicines to pharmacies"
-        ],
-        answer: 0,
-        explanation: "Quality Assurance (QA) is process-oriented, while Quality Control (QC) is product-testing oriented."
+        id: "q3",
+        question:
+          "Which department mainly focuses on testing the final product in the lab?",
+        options: {
+          A: "Quality Control (QC)",
+          B: "Purchasing",
+          C: "Public Relations",
+        },
+        correct: "A",
+        explanation:
+          "QC performs lab tests to make sure the product matches the specifications.",
       },
       {
-        q: "Which department develops a drug's formula for the very first time before mass production?",
-        options: ["Research & Development (R&D)", "Warehouse", "Public Relations (PR)"],
-        answer: 0,
-        explanation: "R&D designs the formulation and performs stability studies before handing it off to production."
+        id: "q4",
+        question: "Which team develops a new drug formula for the first time?",
+        options: {
+          A: "Warehouse",
+          B: "Research & Development (R&D)",
+          C: "HR",
+        },
+        correct: "B",
+        explanation:
+          "R&D designs the formula and tests its stability before mass production.",
       },
       {
-        q: "What is usually the first step in manufacturing tablets?",
-        options: ["Packaging", "Dispensing & mixing raw materials", "Printing the outer box"],
-        answer: 1,
-        explanation: "Accurate weighing and mixing ensure every tablet contains the exact intended dose."
-      }
+        id: "q5",
+        question: "What is usually the first step in making tablets?",
+        options: {
+          A: "Packaging",
+          B: "Weighing and mixing raw materials",
+          C: "Printing the box",
+        },
+        correct: "B",
+        explanation:
+          "Accurate weighing and mixing ensure every tablet has the exact right dose.",
+      },
     ];
 
-    const results = [
-      {
-        min: 0, max: 2,
-        title: "Rising Explorer 🚀",
-        message: "Every expert starts somewhere! Your Industry journey begins with building the basics. Explore the SOTW LMS to strengthen your knowledge, then join us at the offline event to discover how the pharmaceutical industry works in real life!"
-      },
-      {
-        min: 3, max: 4,
-        title: "Track Achiever 💪",
-        message: "Great job! You already have a solid foundation. Now it's time to move beyond theory! Join our practical workshops, solve real industry challenges, and discover career opportunities in Production, QC, QA, and R&D."
-      },
-      {
-        min: 5, max: 5,
-        title: "SOTW Champion 🔥",
-        message: "You've got the knowledge, now prove your skills! Join us at SOTW for hands-on workshops, industry challenges, exciting competitions, prizes, and a Job Fair where you can explore internship and training opportunities. Your next career step starts here!"
-      }
-    ];
+    const quizForm = document.getElementById("quizForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const tryAgainBtn = document.getElementById("tryAgainBtn");
+    const quizSection = document.getElementById("quizSection");
+    const resultSection = document.getElementById("resultSection");
+    const resultCard = document.getElementById("resultCard");
+    const errorBanner = document.getElementById("errorBanner");
+    const progressWrapper = document.getElementById("progressWrapper");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const scoreValue = document.getElementById("scoreValue");
+    const levelBadge = document.getElementById("levelBadge");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultMessage = document.getElementById("resultMessage");
+    const resultCta = document.getElementById("resultCta");
+    const reviewContainer = document.getElementById("reviewContainer");
 
-    let index = 0, score = 0;
-    const startScreen = document.getElementById("start-screen");
-    const quizScreen = document.getElementById("quiz-screen");
-    const resultScreen = document.getElementById("result-screen");
-    const counter = document.getElementById("question-counter");
-    const bar = document.getElementById("progress-bar");
-    const qText = document.getElementById("question-text");
-    const optsBox = document.getElementById("options-container");
-    const feedback = document.getElementById("feedback-box");
-    const nextBtn = document.getElementById("next-btn");
+    function renderQuiz() {
+      quizForm.innerHTML = "";
+      quizData.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `card-${item.id}`;
+        card.style.animationDelay = `${index * 0.06}s`;
 
-    function startQuiz() {
-      index = 0; score = 0;
-      startScreen.classList.add("hidden");
-      resultScreen.classList.add("hidden");
-      quizScreen.classList.remove("hidden");
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      const item = questions[index];
-      counter.textContent = `Question ${index + 1} of ${questions.length}`;
-      bar.style.width = `${(index / questions.length) * 100}%`;
-      qText.textContent = item.q;
-      feedback.classList.add("hidden");
-      nextBtn.classList.add("hidden");
-      nextBtn.textContent = index === questions.length - 1 ? "See My Result →" : "Next Question →";
-      optsBox.innerHTML = "";
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = opt;
-        btn.addEventListener("click", () => {
-          optsBox.querySelectorAll(".option-btn").forEach((b, bi) => {
-            b.disabled = true;
-            if (bi === item.answer) b.classList.add("correct");
-          });
-          if (i === item.answer) {
-            score++;
-            feedback.textContent = `Correct! ${item.explanation}`;
-          } else {
-            btn.classList.add("wrong");
-            feedback.textContent = `Not quite! ${item.explanation}`;
-          }
-          feedback.classList.remove("hidden");
-          nextBtn.classList.remove("hidden");
-          bar.style.width = `${((index + 1) / questions.length) * 100}%`;
+        let optionsHTML = "";
+        Object.entries(item.options).forEach(([key, text]) => {
+          optionsHTML += `
+            <label class="option-label" for="${item.id}-${key}">
+              <input type="radio" name="${item.id}" id="${item.id}-${key}" value="${key}" />
+              <span class="option-letter">${key})</span>
+              <span>${text}</span>
+            </label>
+          `;
         });
-        optsBox.appendChild(btn);
+
+        card.innerHTML = `
+          <div class="question-header">
+            <div class="q-number">Q${index + 1}</div>
+            <div class="question-text">${item.question}</div>
+          </div>
+          <div class="options-list">
+            ${optionsHTML}
+          </div>
+        `;
+
+        quizForm.appendChild(card);
       });
+
+      // Add interactive highlight & progress tracking
+      const radios = quizForm.querySelectorAll('input[type="radio"]');
+      radios.forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          const name = e.target.name;
+          const groupLabels = quizForm
+            .querySelector(`#card-${name}`)
+            .querySelectorAll(".option-label");
+          groupLabels.forEach((lbl) => lbl.classList.remove("selected"));
+          e.target.closest(".option-label").classList.add("selected");
+          quizForm.querySelector(`#card-${name}`).classList.remove("unanswered");
+          errorBanner.classList.remove("show");
+          updateProgress();
+        });
+      });
+
+      updateProgress();
     }
 
-    nextBtn.addEventListener("click", () => {
-      if (index < questions.length - 1) { index++; renderQuestion(); }
-      else {
-        quizScreen.classList.add("hidden");
-        resultScreen.classList.remove("hidden");
-        const tier = results.find(r => score >= r.min && score <= r.max) || results[0];
-        document.getElementById("final-score").textContent = score;
-        document.getElementById("tier-title").textContent = tier.title;
-        document.getElementById("tier-message").textContent = tier.message;
-      }
-    });
-
-    document.getElementById("start-btn").addEventListener("click", startQuiz);
-    document.getElementById("retake-btn").addEventListener("click", startQuiz);
-  </script>
-</body>
-</html>
+    function updateProgress() {
+      let answeredCount = 0;
+      quizData.forEach((item) => {
+      
